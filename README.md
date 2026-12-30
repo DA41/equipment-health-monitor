@@ -5,5 +5,5 @@ An ESP32 device, simulated in Wokwi, that will sense vibration and temperature a
 ## Progress
 
 - [x] Blink an LED and print to the serial monitor
-- [ ] Read the MPU6050 sensor
+- [x] Read the MPU6050 sensor
 - [ ] Add NORMAL, WARNING and ALARM states
