@@ -39,6 +39,7 @@ void setup() {
   display.setCursor(0, 0);
   display.println("Health monitor");
   display.display();
+  Serial.println("time_ms,vibration,temperature,state");
 }
 
 void loop() {
@@ -51,11 +52,6 @@ void loop() {
 
   float total = sqrt(x * x + y * y + z * z);
   float vibration = fabs(total - GRAVITY);
-
-  Serial.print("Vibration: ");
-  Serial.print(vibration);
-  Serial.print("  Temp: ");
-  Serial.println(temp.temperature);
 
   if (vibration > VIBRATION_ALARM) {
     highCount++;
@@ -75,7 +71,12 @@ void loop() {
     digitalWrite(LED_PIN, LOW);
   }
 
-  Serial.print("State: ");
+  Serial.print(millis());
+  Serial.print(",");
+  Serial.print(vibration);
+  Serial.print(",");
+  Serial.print(temp.temperature);
+  Serial.print(",");
   Serial.println(state);
 
   display.clearDisplay();

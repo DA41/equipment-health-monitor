@@ -8,6 +8,7 @@ An ESP32 device, simulated in Wokwi, that will sense vibration and temperature a
 - [x] Read the MPU6050 sensor
 - [x] Add NORMAL, WARNING and ALARM states
 - [x] Show the state on an OLED screen
+- [x] Log readings as CSV and plot them in Python
 
 ## Alarm states
 
@@ -20,3 +21,16 @@ Readings are taken every 0.5 s.
 | ALARM | 3 readings in a row above 3.0 m/s² | on |
 
 Requiring 3 readings in a row stops a short bump from setting off the alarm.
+
+## Vibration plot
+
+![Vibration readings with warning and alarm thresholds](vibration_plot.png)
+
+The ALARM state starts after 3 high readings in a row, not at the first one.
+
+To recreate the plot:
+
+```
+py -m pip install pandas matplotlib
+py plot_readings.py
+```
