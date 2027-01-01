@@ -4,10 +4,14 @@
 
 const int LED_PIN = 26;
 const float GRAVITY = 9.81;
+const float VIBRATION_ALARM = 3.0; // in m/s^2
+const float VIBRATION_WARNING =  1.0; //in m/s^2
+const int READINGS_NEEDED = 3;
+int highCount = 0;
 Adafruit_MPU6050 mpu;
 
 void setup() {
-  Serial.begin(115299);
+  Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
   Serial.println("Health monitor starting... ");
 
@@ -35,6 +39,23 @@ void loop() {
   Serial.print(vibration);
   Serial.print("  Temp: ");
   Serial.println(temp.temperature);
+
+  if (vibration > VIBRATION_ALARM) {
+    highCount++;
+  } else {
+    highCount = 0;
+  }
+
+  if (highCount >= READINGS_NEEDED) {
+    Serial.println("State: ALARM");
+    digitalWrite(LED_PIN, HIGH);
+  } else if (vibration > VIBRATION_WARNING) {
+    Serial.println("State: WARNING");
+    digitalWrite(LED_PIN, LOW);
+  } else {
+    Serial.println("State: NORMAL");
+    digitalWrite(LED_PIN, LOW);
+  }
 
   delay(500);
 }

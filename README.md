@@ -6,4 +6,16 @@ An ESP32 device, simulated in Wokwi, that will sense vibration and temperature a
 
 - [x] Blink an LED and print to the serial monitor
 - [x] Read the MPU6050 sensor
-- [ ] Add NORMAL, WARNING and ALARM states
+- [x] Add NORMAL, WARNING and ALARM states
+
+## Alarm states
+
+Readings are taken every 0.5 s.
+
+| State | Condition | LED |
+|---|---|---|
+| NORMAL | vibration of 1.0 m/s² or less | off |
+| WARNING | vibration above 1.0 m/s² | off |
+| ALARM | 3 readings in a row above 3.0 m/s² | on |
+
+Requiring 3 readings in a row stops a short bump from setting off the alarm.
